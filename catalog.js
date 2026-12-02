@@ -1194,6 +1194,11 @@ window.RESOURCE_CATALOG = [
                 "type": "jpg"
             },
             {
+                "name": "抽象代数考试题_25级萃英强基班.pdf",
+                "path": "抽象代数/抽象代数考试题_25级萃英强基班.pdf",
+                "type": "pdf"
+            },
+            {
                 "name": "考试信息.jpg",
                 "path": "抽象代数/考试信息.jpg",
                 "type": "jpg"
