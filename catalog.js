@@ -2182,6 +2182,11 @@ window.RESOURCE_CATALOG = [
                 "type": "pdf"
             },
             {
+                "name": "26-27雷鹏高代一期中.pdf",
+                "path": "高等代数/26-27雷鹏高代一期中.pdf",
+                "type": "pdf"
+            },
+            {
                 "name": "高代上 12-13年.jpg",
                 "path": "高等代数/高代上 12-13年.jpg",
                 "type": "jpg"
