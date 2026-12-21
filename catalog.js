@@ -906,13 +906,13 @@ window.RESOURCE_CATALOG = [
         "description": "复变函数 course resources",
         "files": [
             {
-                "name": "复变函数_2008-2009学年第二学期_期末_A卷.jpg",
-                "path": "复变函数/复变函数_2008-2009学年第二学期_期末_A卷.jpg",
+                "name": "复变函数_2008-2009学年第一学期_期末_A卷.jpg",
+                "path": "复变函数/复变函数_2008-2009学年第一学期_期末_A卷.jpg",
                 "type": "jpg"
             },
             {
-                "name": "复变函数_2009-2010学年第二学期_期末_A卷_高玉景.jpg",
-                "path": "复变函数/复变函数_2009-2010学年第二学期_期末_A卷_高玉景.jpg",
+                "name": "复变函数_2009-2010学年第一学期_期末_A卷_高玉景.jpg",
+                "path": "复变函数/复变函数_2009-2010学年第一学期_期末_A卷_高玉景.jpg",
                 "type": "jpg"
             },
             {
@@ -1083,6 +1083,11 @@ window.RESOURCE_CATALOG = [
         "description": "常微分方程 course resources",
         "files": [
             {
+                "name": "常微分方程2023李万同的考试分布与值.png",
+                "path": "常微分方程/常微分方程2023李万同的考试分布与值.png",
+                "type": "png"
+            },
+            {
                 "name": "常微分方程_2018-2019学年第一学期_期中_王宾国_第1页.jpg",
                 "path": "常微分方程/常微分方程_2018-2019学年第一学期_期中_王宾国_第1页.jpg",
                 "type": "jpg"
@@ -1106,11 +1111,6 @@ window.RESOURCE_CATALOG = [
                 "name": "常微分方程难题复习.pdf",
                 "path": "常微分方程/常微分方程难题复习.pdf",
                 "type": "pdf"
-            },
-            {
-                "name": "常微分方程题分布与值.png",
-                "path": "常微分方程/常微分方程题分布与值.png",
-                "type": "png"
             },
             {
                 "name": "常微分试卷(与22级王老师期末相似度高).pdf",
@@ -1144,11 +1144,6 @@ window.RESOURCE_CATALOG = [
                 "type": "txt"
             },
             {
-                "name": "lyf萃英25-26.pdf",
-                "path": "抽象代数/lyf萃英25-26.pdf",
-                "type": "pdf"
-            },
-            {
                 "name": "分数分布.png",
                 "path": "抽象代数/分数分布.png",
                 "type": "png"
@@ -1157,6 +1152,11 @@ window.RESOURCE_CATALOG = [
                 "name": "抽代 期中.jpg",
                 "path": "抽象代数/抽代 期中.jpg",
                 "type": "jpg"
+            },
+            {
+                "name": "抽象代数2025-2026学年__萃英_罗彦锋.pdf",
+                "path": "抽象代数/抽象代数2025-2026学年__萃英_罗彦锋.pdf",
+                "type": "pdf"
             },
             {
                 "name": "抽象代数_2011-2012学年第二学期_期末_A卷_郭聿琦.jpg",
@@ -2040,13 +2040,13 @@ window.RESOURCE_CATALOG = [
                 "type": "txt"
             },
             {
-                "name": "概率论 18-19年.jpg",
-                "path": "概率论/概率论 18-19年.jpg",
+                "name": "概率论.jpg",
+                "path": "概率论/概率论.jpg",
                 "type": "jpg"
             },
             {
-                "name": "概率论.jpg",
-                "path": "概率论/概率论.jpg",
+                "name": "概率论18-19年第一学期_A卷.jpg",
+                "path": "概率论/概率论18-19年第一学期_A卷.jpg",
                 "type": "jpg"
             },
             {
