@@ -29,16 +29,16 @@
     </header>
 
     <main class="shell">
-      <form class="feedback-form" id="login">
+      <form class="feedback-form" id="login" method="post">
         <label>管理员邮箱<input class="field-input" type="email" autocomplete="username" id="email" required></label>
-        <label>密码<input class="field-input" type="password" autocomplete="current-password" id="password" required></label>
+        <label>密码<input class="field-input" type="password" autocomplete="current-password" id="password" placeholder="使用审核账号密码" required></label>
         <button class="submit-button">登录审核后台</button>
       </form>
       <p role="status" id="status"></p>
       <div hidden id="tools"><button class="feedback-link" id="refresh">刷新</button> <button class="feedback-link" id="logout">退出登录</button></div>
       <section id="queue"></section>
     </main>
-    <script src="papers.js"></script>
-    <script src="review.js"></script>
+    <script src="papers.js?v=3"></script>
+    <script src="review.js?v=3"></script>
   </body>
 </html>
