@@ -74,6 +74,6 @@ zsh scripts/generate-catalog.sh
 
 ## 投稿审核
 
-在本仓库 Pull requests 中打开投稿，检查 Files changed。只合并仅新增一个 `_data/submissions/s*.json` 的投稿，核实课程、标题、说明、链接实际内容、分享权限与版权。拒绝夹带脚本、工作流或其他文件的改动。需要修改时用 Request changes，拒稿用 Close，录用用 Merge。撤稿可用 Revert。所有 PR 内容公开。
+学生在 submit.html 直接上传 PDF、JPG、PNG，每份不超过 10 MB。管理员在 review.html 使用已开通的独立账号登录，核实课程、内容、公开授权及个人信息后通过或拒绝。通过的文件会在刷新首页时加载。拒绝的文件保留在私有存储，需定期清理。
 
-使用 GitHub Pages 从 main 根目录通过 Jekyll 构建，构建后 approved.json 汇集已合并稿件。直接打开本地 HTML 仅显示原目录。外链内容可被投稿人修改，请定期复查。
+后端使用 Supabase 项目的 papers 私有桶和数据库权限策略。前端仅使用公开密钥。管理员需要同时具备已确认邮箱的 Auth 账号和后台审核名单资格。原有外链目录仅用于兼容历史资料。

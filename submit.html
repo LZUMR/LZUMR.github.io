@@ -29,24 +29,26 @@
     </header>
 
     <main class="shell">
-      <form class="feedback-form" id="submission">
+      <form class="feedback-form" id="submission" method="post" enctype="multipart/form-data">
         <div class="form-field"><label class="field-label" for="course">所属课程</label>
           <select class="field-input" id="course" required><option value="">请选择课程</option></select></div>
         <div class="form-field"><label class="field-label" for="title">资料名称</label>
           <input class="field-input" id="title" required maxlength="80" placeholder="例如：数学分析（上）2025 年期末试卷"></div>
-        <div class="form-field"><label class="field-label" for="link">资料分享链接</label>
-          <input class="field-input" id="link" type="url" required maxlength="500" placeholder="https://" pattern="https://.+">
-          <p class="field-hint">请提供长期有效的 HTTPS 链接，并确认其他人可以访问。</p></div>
+        <div class="form-field">
+          <label class="field-label" for="attachment">上传资料</label>
+          <input class="field-input" id="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg" required aria-describedby="fileHint">
+          <p class="field-hint" id="fileHint">支持 PDF、JPG、PNG，单个文件最大 10 MB，上传前请检查文件名与内容中是否含有个人信息。</p>
+        </div>
         <div class="form-field"><label class="field-label" for="notes">资料说明（选填）</label>
           <textarea class="field-textarea" id="notes" rows="3" maxlength="160" placeholder="适用年级、涵盖章节、资料来源等"></textarea></div>
         <label><input type="checkbox" required> 我有权公开分享该资料，已移除姓名、学号等个人信息。</label>
-        <p class="form-tip">投稿需要 GitHub 账号，内容将在公开的拉取请求（PR）中可见。请勿填写私人联系方式或私密链接。</p>
-        <button class="submit-button">前往 GitHub 创建投稿</button>
-        <p class="field-hint">登录后按提示创建副本（Fork），保留自动填写的文件内容，点击 Propose changes，再点击 Create pull request。请确认目标仓库为 LZUMR/LZUMR.github.io 的 main 分支。创建 PR 后才算提交，管理员合并后资料将进入课程目录。</p>
-        <a href="https://github.com/LZUMR/LZUMR.github.io/pulls">查看投稿与审核进度 ↗</a>
+        <p class="form-tip" role="status" id="status">管理员审核通过后，资料将显示在对应课程下。</p>
+        <button class="submit-button" type="submit">提交审核</button>
       </form>
+      <p><a class="feedback-link" href="review.html">管理员审核</a></p>
     </main>
     <script src="catalog.js"></script>
-    <script src="submit.js"></script>
+    <script src="papers.js"></script>
+    <script src="submit.js?v=2"></script>
   </body>
 </html>

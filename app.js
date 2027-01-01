@@ -112,6 +112,31 @@
       });
     });
 
+    if (file.paper) {
+      item.querySelectorAll('a').forEach(a => {
+        a.href = '#';
+        a.onclick = async event => {
+          event.preventDefault();
+          const download = a.dataset.action === 'download';
+          const tab = download ? null : window.open('about:blank', '_blank');
+          if (tab) tab.opener = null;
+          try {
+            const url = await papersAPI.read(file.paper);
+            if (tab) tab.location.replace(url);
+            else {
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = file.name;
+              link.click();
+            }
+            setTimeout(()=>URL.revokeObjectURL(url), 120000);
+          } catch {
+            tab?.close();
+            alert('资料暂时无法打开，请稍后重试。');
+          }
+        };
+      });
+    }
     if (file.externalUrl) {
       item.querySelector('[data-action="download"]').remove();
       return item;
@@ -272,6 +297,15 @@
     if (added) render();
   }
   if (location.protocol !== "file:") {
+    papersAPI.rpc('papers', {queue:false}).then(rows=>{
+      for (const row of rows) {
+        const subject = catalog.find(s=>s.name===row.course);
+        const type = row.path.split('.').pop();
+        subject?.files.push({name:row.name.replace(/\.(pdf|jpe?g|png)$/i,'')+'.'+type,
+          path:['审核通过',row.notes].filter(Boolean).join(' · '),type,paper:row.path});
+      }
+      if (rows.length) render();
+    }).catch(()=>console.warn('暂时无法加载上传资料'));
     loadApproved().catch(error => console.warn("投稿目录加载失败", error));
   }
 })();
