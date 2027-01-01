@@ -90,7 +90,7 @@
   }
 
   function createFileItem(file, query) {
-    const href = file.path.split("/").map(encodeURIComponent).join("/");
+    const href = file.externalUrl || file.path.split("/").map(encodeURIComponent).join("/");
     const item = document.createElement("article");
     item.className = "file-item";
     item.innerHTML = `
@@ -99,7 +99,7 @@
         <div class="file-path">${highlight(file.path, query)}</div>
       </div>
       <div class="file-actions">
-        <a class="action primary" href="${escapeHtml(href)}" target="_blank" rel="noopener" data-action="open">打开</a>
+        <a class="action primary" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" data-action="open">${file.externalUrl ? "访问外链" : "打开"}</a>
         <a class="action" href="${escapeHtml(href)}" download="${escapeHtml(file.name)}" data-action="download">下载</a>
       </div>
     `;
@@ -112,6 +112,10 @@
       });
     });
 
+    if (file.externalUrl) {
+      item.querySelector('[data-action="download"]').remove();
+      return item;
+    }
     item.querySelector('[data-action="download"]').addEventListener("click", () => {
       track("download_file", {
         file: file.path,
@@ -244,4 +248,30 @@
     files: catalog.reduce((total, subject) => total + subject.files.length, 0)
   });
   render();
+
+  async function loadApproved() {
+    const response = await fetch("approved.json");
+    if (!response.ok) throw new Error(response.status);
+    const entries = await response.json();
+    let added = false;
+    for (const entry of Object.values(entries || {})) {
+      const subject = catalog.find(s => s.name === entry?.course);
+      if (!subject || typeof entry.name !== "string" || !entry.name.trim() ||
+          typeof entry.url !== "string") continue;
+      let url;
+      try { url = new URL(entry.url); } catch { continue; }
+      if (url.protocol !== "https:" || url.username || url.password) continue;
+      const notes = typeof entry.notes === "string" ? entry.notes.trim() : "";
+      subject.files.push({
+        name: entry.name.trim(), type: "投稿",
+        path: [url.hostname, notes].filter(Boolean).join(" · "),
+        externalUrl: url.href
+      });
+      added = true;
+    }
+    if (added) render();
+  }
+  if (location.protocol !== "file:") {
+    loadApproved().catch(error => console.warn("投稿目录加载失败", error));
+  }
 })();

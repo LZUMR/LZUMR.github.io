@@ -71,3 +71,9 @@ zsh scripts/generate-catalog.sh
 请使用者遵守学校课程管理要求、考试纪律以及相关法律法规。资料仅可作为复习参考，不应被用于抄袭作业、替代个人学习或其他不当用途。
 
 如果你认为仓库中的任何内容侵犯了版权、隐私权，或不适合公开展示，请联系维护者说明具体文件与原因。确认后将及时进行修改、隐藏或移除处理。
+
+## 投稿审核
+
+在本仓库 Pull requests 中打开投稿，检查 Files changed。只合并仅新增一个 `_data/submissions/s*.json` 的投稿，核实课程、标题、说明、链接实际内容、分享权限与版权。拒绝夹带脚本、工作流或其他文件的改动。需要修改时用 Request changes，拒稿用 Close，录用用 Merge。撤稿可用 Revert。所有 PR 内容公开。
+
+使用 GitHub Pages 从 main 根目录通过 Jekyll 构建，构建后 approved.json 汇集已合并稿件。直接打开本地 HTML 仅显示原目录。外链内容可被投稿人修改，请定期复查。
