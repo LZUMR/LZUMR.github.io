@@ -16,7 +16,7 @@ function Get-FileType {
 }
 
 $subjects = Get-ChildItem -LiteralPath $root -Directory |
-  Where-Object { $_.Name -notin @(".git", ".agents", ".codex", "scripts") } |
+  Where-Object { $_.Name -notin @(".git", ".agents", ".codex", "_data", "scripts") } |
   Sort-Object Name |
   ForEach-Object {
     $subject = $_

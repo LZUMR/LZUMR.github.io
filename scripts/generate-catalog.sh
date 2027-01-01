@@ -14,7 +14,7 @@ catalog = []
 
 # 排除网站程序目录
 excluded = {
-    "scripts", "assets", "css", "js",
+    "_data", "scripts", "assets", "css", "js",
     "images", "node_modules"
 }
 
